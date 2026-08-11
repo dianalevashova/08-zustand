@@ -29,7 +29,7 @@ export default function NoteForm() {
     mutationFn: createNote,
     onSuccess: () => {
       clearDraft();
-      router.push("/notes/filter/all");
+      router.back();
     },
   });
   const handleSubmit = (formData: FormData) => {
