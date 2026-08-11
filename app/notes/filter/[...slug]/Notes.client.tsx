@@ -9,6 +9,7 @@ import SearchBox from "@/components/SearchBox/SearchBox";
 import { fetchNotes } from "@/lib/api";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import Modal from "@/components/Modal/Modal";
+import Link from "next/link";
 
 interface NotesClientProps {
   tag?: string;
@@ -16,7 +17,7 @@ interface NotesClientProps {
 export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const { data, isFetching, isError } = useQuery({
     queryKey: ["notes", page, search, tag],
     queryFn: () => fetchNotes(page, search, tag),
@@ -27,8 +28,7 @@ export default function NotesClient({ tag }: NotesClientProps) {
     setSearch(value);
     setPage(1);
   }, 500);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
@@ -40,18 +40,13 @@ export default function NotesClient({ tag }: NotesClientProps) {
             onPageChange={setPage}
           />
         )}
-        <button className={css.button} onClick={openModal}>
+        <Link href="/notes/action/create/" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
       {isFetching && <p>Loading notes...</p>}
       {isError && <p>Something went wrong.</p>}
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
-      {isModalOpen && (
-        <Modal onClose={closeModal}>
-          <NoteForm onClose={closeModal} />
-        </Modal>
-      )}
     </div>
   );
 }

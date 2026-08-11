@@ -7,3 +7,9 @@ export interface Note {
   tag: NoteTag;
 }
 export type NoteTag = "Todo" | "Work" | "Personal" | "Meeting" | "Shopping";
+
+export interface NoteForPost {
+  title: string;
+  content: string;
+  tag: NoteTag;
+}
