@@ -22,7 +22,7 @@ export const useNoteDraftStore = create<NoteDraftStore>()(
       clearDraft: () => set(() => ({ draft: initialDraft })),
     }),
     {
-      name: "note-draft",
+      name: 'note-draft',
       partialize: (state) => ({ draft: state.draft }),
     },
   ),

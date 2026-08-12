@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "article",
   },
 };
-export default function CreateNot() {
+export default function CreateNote() {
   return (
     <main className={css.main}>
       <div className={css.container}>
