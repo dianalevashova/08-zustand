@@ -38,7 +38,7 @@ export default function NoteForm() {
     const values = Object.fromEntries(formData) as unknown as NoteForPost;
     mutation.mutate(values);
   };
-  const handleCancel = () => router.push("/notes/filter/all");
+  const handleCancel = () => router.back();
   return (
     <form className={css.form} action={handleSubmit}>
       <div className={css.formGroup}>
@@ -73,7 +73,7 @@ export default function NoteForm() {
           id="tag"
           name="tag"
           className={css.select}
-          defaultValue={draft?.tag}
+          value={draft?.tag}
           onChange={handleChange}
         >
           <option value="Todo">Todo</option>
